@@ -143,6 +143,7 @@ func TestValidateCreateRejectsUnsafeExternalURL(t *testing.T) {
 		"https://user@tickets.example/cases/1001",
 		"https://tickets.example/cases/1001?token=secret",
 		"https://tickets.example/cases/1001#private",
+		"https://tickets.example/cases/1001#",
 		"https:///cases/1001",
 		"javascript:alert(1)",
 	}
@@ -154,6 +155,14 @@ func TestValidateCreateRejectsUnsafeExternalURL(t *testing.T) {
 				t.Fatalf("URL %q: got %v, want ErrValidation", value, err)
 			}
 		})
+	}
+}
+
+func TestValidateCreateAllowsEncodedFragmentMarker(t *testing.T) {
+	input := validEditable()
+	input.ExternalRefs[0].URL = "https://tickets.example/cases/1001%23notes"
+	if err := domain.ValidateCreate(input); err != nil {
+		t.Fatalf("encoded fragment marker rejected: %v", err)
 	}
 }
 

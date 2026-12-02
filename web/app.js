@@ -3,6 +3,7 @@ import { formatRevision, isOverdue, prepareDraft, ticketKey, validateDraft } fro
 const byId = (id) => document.getElementById(id)
 const form = byId('case-form')
 const state = { current: null, original: null, mode: null, idempotencyKey: null, relatedKeys: {}, nextCursor: '', cases: [], asOf: null, warnings: [] }
+let queueGeneration = 0
 const caseFields = [
   'summary', 'description', 'site', 'contractingProvider', 'siteOperator', 'owner', 'nextAction',
   'nextActionOwner', 'nextActionDueAt', 'requestedAction', 'completedAction', 'maintenanceStart',
@@ -73,11 +74,13 @@ function phaseLabel(phase) {
 }
 
 async function loadQueue(append = false) {
+  const generation = ++queueGeneration
   const params = append ? state.previousParams : filterParams()
   if (append && state.nextCursor) params.set('cursor', state.nextCursor)
   byId('refresh-queue').disabled = true
   try {
     const response = await api(`/v1/cases?${params.toString()}`)
+    if (generation !== queueGeneration) return
     state.cases = append ? [...state.cases, ...response.cases] : response.cases
     state.nextCursor = response.nextCursor || ''
     state.previousParams = params
@@ -85,9 +88,9 @@ async function loadQueue(append = false) {
     state.warnings = response.warnings || []
     renderQueue()
   } catch (error) {
-    announce(error.message, 'error')
+    if (generation === queueGeneration) announce(error.message, 'error')
   } finally {
-    byId('refresh-queue').disabled = false
+    if (generation === queueGeneration) byId('refresh-queue').disabled = false
   }
 }
 

@@ -155,7 +155,7 @@ func validateEditable(input Editable) error {
 		if ref.URL != "" {
 			parsed, err := url.Parse(ref.URL)
 			if err != nil || parsed.Scheme != "https" || parsed.Hostname() == "" || parsed.User != nil ||
-				parsed.RawQuery != "" || parsed.ForceQuery || parsed.Fragment != "" || parsed.Opaque != "" {
+				parsed.RawQuery != "" || parsed.ForceQuery || strings.Contains(ref.URL, "#") || parsed.Opaque != "" {
 				return fmt.Errorf("%w: external reference %d URL must be HTTPS without credentials, query or fragment", ErrValidation, i)
 			}
 		}

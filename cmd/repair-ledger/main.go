@@ -104,7 +104,7 @@ func withHealth(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r)
 			return
 		}
-		w.Header().Set("X-Content-Type-Options", "nosniff")
+		httpapi.SetSecurityHeaders(w)
 		if r.Method != http.MethodGet {
 			w.Header().Set("Allow", "GET")
 			w.Header().Set("Content-Type", "application/json; charset=utf-8")

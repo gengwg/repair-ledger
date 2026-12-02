@@ -121,6 +121,15 @@ func TestValidateUpdateClosedCases(t *testing.T) {
 	}
 }
 
+func TestValidateUpdateRejectsBareFragmentDelimiter(t *testing.T) {
+	current := validCase(domain.PhaseTriage)
+	next := domain.NormalizeEditable(current.Editable)
+	next.ExternalRefs[0].URL = "https://tickets.example/cases/1001#"
+	if err := domain.ValidateUpdate(current, next); !errors.Is(err, domain.ErrValidation) {
+		t.Fatalf("got %v, want bare fragment validation", err)
+	}
+}
+
 func TestRelatedEditableResetsWorkWithoutMutatingSource(t *testing.T) {
 	source := validCase(domain.PhaseClosed)
 	source.ExternalRefs = append(source.ExternalRefs, domain.ExternalRef{

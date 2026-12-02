@@ -51,7 +51,7 @@ With the server running, use the supplied loopback-only client script:
 examples/api.sh
 ```
 
-The script creates `examples/create.json` with a stable `Idempotency-Key`, then lists the resulting active case. Repeating it replays the original create instead of making a duplicate.
+The script sends `examples/create.json` with a stable `Idempotency-Key`, then lists the resulting active case. Repeating it replays the original create instead of making a duplicate.
 
 The API exposes exactly these case operations:
 

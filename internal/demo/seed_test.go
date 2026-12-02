@@ -26,6 +26,30 @@ func TestSeedRejectsUnknownTargetPhase(t *testing.T) {
 	}
 }
 
+func TestSeedFailureAfterFirstRecordLeavesNoPartialData(t *testing.T) {
+	db, err := store.Open(filepath.Join(t.TempDir(), "atomic-seed.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = db.Close() })
+	payload := `[
+		{"key":"valid-first","case":{"summary":"Valid first case","site":"example-site","contractingProvider":"example-vendor","owner":"example-owner","assets":[{"facility":"example-facility","chassisSerial":"CHASSIS-EXAMPLE-ONE"}],"phase":"triage","blockedOn":"none","verificationStatus":"pending","returnToServiceStatus":"pending"}},
+		{"key":"invalid-second","case":{"summary":"Invalid second case","site":"example-site","contractingProvider":"example-vendor","owner":"example-owner","assets":[{"facility":"example-facility","chassisSerial":"CHASSIS-EXAMPLE-TWO"}],"phase":"closed","blockedOn":"none","verificationStatus":"pending","returnToServiceStatus":"approved"}}
+	]`
+	for attempt := 0; attempt < 2; attempt++ {
+		if err := demo.Seed(context.Background(), db, strings.NewReader(payload)); err == nil {
+			t.Fatalf("attempt %d: expected second record to fail", attempt)
+		}
+		cases, _, err := db.List(context.Background(), domain.ListOptions{View: domain.ViewAll}, time.Now())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(cases) != 0 {
+			t.Fatalf("attempt %d left %d partial records", attempt, len(cases))
+		}
+	}
+}
+
 func TestSeedScenariosAndRepeat(t *testing.T) {
 	db, err := store.Open(filepath.Join(t.TempDir(), "seed.db"))
 	if err != nil {

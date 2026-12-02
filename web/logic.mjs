@@ -41,7 +41,7 @@ export function validateDraft(draft) {
     if (ref.url) {
       try {
         const url = new URL(ref.url)
-        if (url.protocol !== 'https:' || !url.hostname || url.username || url.password || url.search || url.hash) {
+        if (url.protocol !== 'https:' || !url.hostname || url.username || url.password || url.search || ref.url.includes('#')) {
           errors.push(`external ticket ${index + 1} URL must be HTTPS without credentials, query or fragment`)
         }
       } catch {

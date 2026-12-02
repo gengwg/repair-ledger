@@ -45,6 +45,8 @@ jobs:
         run: go build ./cmd/repair-ledger
       - name: Test browser logic
         run: node --test web/logic.test.mjs
+      - name: Test example client URL validation
+        run: examples/api_test.sh
       - name: Test disclosure scanner behavior
         run: scripts/check-disclosure_test.sh
       - name: Scan tracked content and commit messages

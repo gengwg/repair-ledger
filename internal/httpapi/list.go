@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"io"
 	"net/http"
 	"strconv"
 	"strings"
@@ -39,7 +40,7 @@ func (s *Server) listCases(w http.ResponseWriter, r *http.Request) {
 	var cursor *listCursor
 	if raw := strings.TrimSpace(r.URL.Query().Get("cursor")); raw != "" {
 		decoded, err := decodeCursor(raw)
-		if err != nil || decoded.Version != 1 || decoded.ID == "" || decoded.AsOf.IsZero() || decoded.Filters != filterHash {
+		if err != nil || decoded.Version != 1 || decoded.ID == "" || decoded.CreatedAt.IsZero() || decoded.AsOf.IsZero() || decoded.Filters != filterHash {
 			writeError(w, http.StatusBadRequest, "invalid_cursor", "cursor is invalid or belongs to different filters")
 			return
 		}
@@ -150,6 +151,10 @@ func decodeCursor(raw string) (listCursor, error) {
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&cursor); err != nil {
 		return listCursor{}, err
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err != io.EOF {
+		return listCursor{}, &queryError{"cursor contains trailing JSON"}
 	}
 	return cursor, nil
 }

@@ -66,6 +66,14 @@ test('draft validation reports required identities and duplicate tickets', () =>
   assert.match(errors.join('\n'), /duplicate external ticket/)
 })
 
+test('draft URL validation rejects a bare fragment delimiter but allows encoded path data', () => {
+  const draft = validDraft()
+  draft.externalRefs[0].url = 'https://tickets.example/cases/1001#'
+  assert.match(validateDraft(draft).join('\n'), /query or fragment/)
+  draft.externalRefs[0].url = 'https://tickets.example/cases/1001%23notes'
+  assert.deepEqual(validateDraft(draft), [])
+})
+
 test('related draft resets work and replacement identities without mutating source', () => {
   const source = { id: 'case-1', revision: 7, createdAt: '2030-01-01T00:00:00Z', ...validDraft() }
   const original = structuredClone(source)

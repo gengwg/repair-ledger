@@ -1,6 +1,7 @@
 package httpapi_test
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"reflect"
@@ -111,6 +112,37 @@ func TestListFiltersLimitsAndOverdueUseServerTime(t *testing.T) {
 			t.Fatalf("query %q: status=%d body=%s", query, rr.Code, rr.Body.String())
 		}
 		assertErrorShape(t, rr)
+	}
+}
+
+func TestCursorRejectsTrailingJSONAndZeroCreatedAt(t *testing.T) {
+	handler, _ := newAPI(t)
+	createAPI(t, handler, "one", apiEditable())
+	createAPI(t, handler, "two", apiEditable())
+	first := getList(t, handler, "view=all&limit=1")
+	raw, err := base64.RawURLEncoding.DecodeString(first.NextCursor)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]any
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		t.Fatal(err)
+	}
+	fields["createdAt"] = "0001-01-01T00:00:00Z"
+	zeroCreatedAt, err := json.Marshal(fields)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, cursor := range map[string]string{
+		"trailing JSON":   base64.RawURLEncoding.EncodeToString(append(raw, '{', '}')),
+		"zero created at": base64.RawURLEncoding.EncodeToString(zeroCreatedAt),
+	} {
+		t.Run(name, func(t *testing.T) {
+			rr := apiRequest(t, handler, http.MethodGet, "/v1/cases?view=all&cursor="+cursor, nil, nil)
+			if rr.Code != http.StatusBadRequest || errorCode(t, rr) != "invalid_cursor" {
+				t.Fatalf("status=%d body=%s", rr.Code, rr.Body.String())
+			}
+		})
 	}
 }
 

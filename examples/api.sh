@@ -2,10 +2,29 @@
 set -eu
 
 base="${1:-http://127.0.0.1:8080}"
+reject() {
+  echo "examples/api.sh only targets an exact loopback HTTP origin with a numeric port" >&2
+  exit 2
+}
+
 case "$base" in
   http://127.0.0.1:*|http://localhost:*) ;;
-  *) echo "examples/api.sh only targets a loopback demo server" >&2; exit 2 ;;
+  *) reject ;;
 esac
+authority=${base#http://}
+case "$authority" in
+  *@*|*/*|*\?*|*\#*|*:*:*) reject ;;
+esac
+host=${authority%:*}
+port=${authority##*:}
+case "$host" in
+  127.0.0.1|localhost) ;;
+  *) reject ;;
+esac
+case "$port" in
+  ''|*[!0-9]*) reject ;;
+esac
+[ "$port" -ge 1 ] && [ "$port" -le 65535 ] || reject
 
 curl --connect-timeout 3 --max-time 20 --fail-with-body --silent --show-error \
   -H 'Content-Type: application/json' \
