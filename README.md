@@ -4,6 +4,8 @@ A small, independent reference application for tracking physical hardware repair
 
 It is designed for GPU and neocloud operators, but the model is deliberately generic: accelerator nodes, chassis, shared fabric, switches and facility equipment all use the same case record. There is no vendor-specific workflow, cloud integration or company assumption.
 
+![Repair Ledger active queue with duplicate-ticket and overdue signals](diagrams/demo-queue.png)
+
 ![Repair Ledger architecture](diagrams/architecture.png)
 
 ## Why
