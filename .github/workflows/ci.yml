@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GOWORK: off
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Set up Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Check Go formatting
+        shell: bash
+        run: |
+          mapfile -t files < <(git ls-files '*.go')
+          unformatted=$(gofmt -l "${files[@]}")
+          if [[ -n "$unformatted" ]]; then
+            echo "$unformatted"
+            exit 1
+          fi
+      - name: Vet Go packages
+        run: go vet ./...
+      - name: Test Go packages
+        run: go test ./...
+      - name: Test Go packages with race detector
+        run: go test -race ./...
+      - name: Build server
+        run: go build ./cmd/repair-ledger
+      - name: Test browser logic
+        run: node --test web/logic.test.mjs
+      - name: Test disclosure scanner behavior
+        run: scripts/check-disclosure_test.sh
+      - name: Scan tracked content and commit messages
+        run: scripts/check-disclosure.sh

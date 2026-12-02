@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">Repair Ledger local architecture</title>
+  <desc id="description">A static browser application talks to a loopback Go HTTP API. Domain rules govern lifecycle and concurrency, and a transactional store writes to one SQLite file. There are no outbound integrations.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#175cd3"/></marker>
+    <style>
+      .title { font: 700 42px system-ui, sans-serif; fill: #12233f; }
+      .subtitle { font: 22px system-ui, sans-serif; fill: #56627a; }
+      .box-title { font: 700 26px system-ui, sans-serif; fill: #172033; }
+      .box-copy { font: 19px system-ui, sans-serif; fill: #56627a; }
+      .arrow-label { font: 600 17px system-ui, sans-serif; fill: #175cd3; }
+      .note-title { font: 700 21px system-ui, sans-serif; fill: #172033; }
+      .note-copy { font: 18px system-ui, sans-serif; fill: #56627a; }
+      .small { font: 16px system-ui, sans-serif; fill: #56627a; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#f4f6fa"/>
+  <text x="70" y="88" class="title">One local, verifiable repair record</text>
+  <text x="70" y="130" class="subtitle">No framework runtime, external service or infrastructure mutation</text>
+
+  <rect x="70" y="250" width="280" height="210" rx="20" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+  <rect x="70" y="250" width="280" height="10" rx="5" fill="#2e90fa"/>
+  <text x="100" y="308" class="box-title">Static web UI</text>
+  <text x="100" y="350" class="box-copy">HTML · CSS · JS modules</text>
+  <text x="100" y="385" class="box-copy">Queue and multi-asset editor</text>
+  <text x="100" y="420" class="box-copy">Draft preserved on conflict</text>
+
+  <rect x="440" y="250" width="280" height="210" rx="20" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+  <rect x="440" y="250" width="280" height="10" rx="5" fill="#087a6d"/>
+  <text x="470" y="308" class="box-title">Go HTTP API</text>
+  <text x="470" y="350" class="box-copy">Loopback only · strict JSON</text>
+  <text x="470" y="385" class="box-copy">Idempotency-Key · If-Match</text>
+  <text x="470" y="420" class="box-copy">Synthetic actor, not auth</text>
+
+  <rect x="810" y="250" width="280" height="210" rx="20" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+  <rect x="810" y="250" width="280" height="10" rx="5" fill="#7a5af8"/>
+  <text x="840" y="308" class="box-title">Domain rules</text>
+  <text x="840" y="350" class="box-copy">Identity and link validation</text>
+  <text x="840" y="385" class="box-copy">Lifecycle and closure gates</text>
+  <text x="840" y="420" class="box-copy">Filtering and duplicate hints</text>
+
+  <rect x="1160" y="250" width="220" height="210" rx="20" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+  <rect x="1160" y="250" width="220" height="10" rx="5" fill="#f79009"/>
+  <text x="1190" y="308" class="box-title">SQLite</text>
+  <text x="1190" y="350" class="box-copy">One local file</text>
+  <text x="1190" y="385" class="box-copy">Foreign keys · WAL</text>
+  <text x="1190" y="420" class="box-copy">Events and relations</text>
+
+  <line x1="350" y1="355" x2="430" y2="355" stroke="#175cd3" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="356" y="330" class="arrow-label">HTTP / JSON</text>
+  <line x1="720" y1="355" x2="800" y2="355" stroke="#175cd3" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="731" y="330" class="arrow-label">Validate</text>
+  <line x1="1090" y1="355" x2="1150" y2="355" stroke="#175cd3" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1085" y="330" class="arrow-label">Transact</text>
+
+  <rect x="160" y="565" width="520" height="190" rx="18" fill="#eaf8f0" stroke="#75b798" stroke-width="2"/>
+  <text x="195" y="615" class="note-title">Safe writes are a system property</text>
+  <text x="195" y="657" class="note-copy">Create replay returns the original case.</text>
+  <text x="195" y="692" class="note-copy">Stale updates change nothing.</text>
+  <text x="195" y="727" class="note-copy">Events and relations commit with the case.</text>
+
+  <rect x="760" y="565" width="520" height="190" rx="18" fill="#fff5dc" stroke="#e7b85e" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="795" y="615" class="note-title">External systems stay external</text>
+  <text x="795" y="657" class="note-copy">Ticket links and raw status are human-curated.</text>
+  <text x="795" y="692" class="note-copy">No outbound synchronization or webhooks.</text>
+  <text x="795" y="727" class="note-copy">No customer, provider or cloud credentials.</text>
+
+  <text x="70" y="835" class="small">Original diagram for the independent Repair Ledger reference application.</text>
+</svg>

@@ -1,0 +1,210 @@
+[
+  {
+    "key": "seed-multi-asset-accelerator",
+    "case": {
+      "summary": "Intermittent accelerator errors on two nodes",
+      "description": "Synthetic example of one repair case spanning two accelerator nodes at one facility.",
+      "site": "example-site-a",
+      "contractingProvider": "example-vendor",
+      "siteOperator": "example-operator",
+      "assets": [
+        {
+          "facility": "example-facility-a",
+          "machineHint": "example-node-001",
+          "providerAssetId": "asset-1001-a",
+          "chassisSerial": "CHASSIS-EXAMPLE-001",
+          "systemUuid": "00000000-0000-4000-8000-000000000001",
+          "components": [
+            {
+              "kind": "accelerator",
+              "slot": "0",
+              "pciAddress": "0000:01:00.0",
+              "serial": "GPU-EXAMPLE-001",
+              "uuid": "10000000-0000-4000-8000-000000000001",
+              "replacementSerial": "GPU-EXAMPLE-901",
+              "replacementUuid": "10000000-0000-4000-8000-000000000901"
+            }
+          ]
+        },
+        {
+          "facility": "example-facility-a",
+          "machineHint": "example-node-002",
+          "providerAssetId": "asset-1001-b",
+          "chassisSerial": "CHASSIS-EXAMPLE-002",
+          "systemUuid": "00000000-0000-4000-8000-000000000002",
+          "components": [
+            {
+              "kind": "accelerator",
+              "slot": "0",
+              "pciAddress": "0000:01:00.0",
+              "serial": "GPU-EXAMPLE-002",
+              "uuid": "10000000-0000-4000-8000-000000000002"
+            }
+          ]
+        }
+      ],
+      "externalRefs": [
+        {
+          "system": "support-portal",
+          "provider": "example-vendor",
+          "ticketId": "ticket-1001",
+          "url": "https://tickets.example/cases/1001",
+          "role": "support",
+          "rawStatus": "Human note: waiting for replacement parts"
+        }
+      ],
+      "owner": "example-owner",
+      "nextAction": "Confirm replacement coverage for both nodes",
+      "nextActionOwner": "example-coordinator",
+      "nextActionDueAt": "2030-01-02T00:00:00Z",
+      "requestedAction": "Replace the affected accelerators and run independent verification",
+      "phase": "provider_engaged",
+      "blockedOn": "provider",
+      "verificationStatus": "pending",
+      "returnToServiceStatus": "pending"
+    }
+  },
+  {
+    "key": "seed-shared-fabric",
+    "case": {
+      "summary": "Shared fabric link repair",
+      "description": "Synthetic shared-fabric example intentionally linked to the same external ticket for duplicate-review demonstration.",
+      "site": "example-site-a",
+      "contractingProvider": "example-vendor",
+      "siteOperator": "example-operator",
+      "assets": [
+        {
+          "facility": "example-facility-a",
+          "machineHint": "example-switch-001",
+          "providerAssetId": "asset-fabric-001",
+          "chassisSerial": "SWITCH-EXAMPLE-001",
+          "components": [
+            {
+              "kind": "fabric_port",
+              "slot": "12",
+              "serial": "OPTIC-EXAMPLE-001",
+              "uuid": "20000000-0000-4000-8000-000000000001"
+            }
+          ]
+        }
+      ],
+      "externalRefs": [
+        {
+          "system": "support-portal",
+          "provider": "example-vendor",
+          "ticketId": "ticket-1001",
+          "url": "https://tickets.example/cases/1001",
+          "role": "support",
+          "rawStatus": "Human note: vendor is reviewing correlated failures"
+        }
+      ],
+      "owner": "example-fabric-owner",
+      "nextAction": "Review whether the shared ticket covers this fabric asset",
+      "nextActionOwner": "example-fabric-owner",
+      "nextActionDueAt": "2030-01-03T00:00:00Z",
+      "requestedAction": "Replace the synthetic optic and verify every affected link",
+      "maintenanceStart": "2030-01-04T10:00:00Z",
+      "maintenanceEnd": "2030-01-04T12:00:00Z",
+      "phase": "maintenance_scheduled",
+      "blockedOn": "operator",
+      "verificationStatus": "pending",
+      "returnToServiceStatus": "pending"
+    }
+  },
+  {
+    "key": "seed-overdue-facility",
+    "case": {
+      "summary": "Overdue power shelf assessment",
+      "description": "Synthetic facility-equipment case with an intentionally overdue next action.",
+      "site": "example-site-b",
+      "contractingProvider": "example-vendor",
+      "siteOperator": "example-operator",
+      "assets": [
+        {
+          "facility": "example-facility-b",
+          "providerAssetId": "asset-power-001",
+          "chassisSerial": "POWER-EXAMPLE-001",
+          "components": [
+            {
+              "kind": "power_supply",
+              "slot": "PSU-1",
+              "serial": "PSU-EXAMPLE-001"
+            }
+          ]
+        }
+      ],
+      "externalRefs": [
+        {
+          "system": "support-portal",
+          "provider": "example-vendor",
+          "ticketId": "ticket-3003",
+          "url": "https://tickets.example/cases/3003",
+          "role": "support",
+          "rawStatus": "Human note: no response recorded"
+        }
+      ],
+      "owner": "example-facility-owner",
+      "nextAction": "Record the assessment and escalate if still unresolved",
+      "nextActionOwner": "example-facility-owner",
+      "nextActionDueAt": "2020-01-01T00:00:00Z",
+      "requestedAction": "Assess the synthetic power shelf",
+      "phase": "triage",
+      "blockedOn": "operator",
+      "verificationStatus": "pending",
+      "returnToServiceStatus": "pending"
+    }
+  },
+  {
+    "key": "seed-verified-closure",
+    "case": {
+      "summary": "Verified accelerator replacement",
+      "description": "Synthetic closed example demonstrating independent verification and return-to-service approval.",
+      "site": "example-site-b",
+      "contractingProvider": "example-vendor",
+      "siteOperator": "example-operator",
+      "assets": [
+        {
+          "facility": "example-facility-b",
+          "machineHint": "example-node-003",
+          "providerAssetId": "asset-4004",
+          "chassisSerial": "CHASSIS-EXAMPLE-003",
+          "systemUuid": "00000000-0000-4000-8000-000000000003",
+          "components": [
+            {
+              "kind": "accelerator",
+              "slot": "2",
+              "pciAddress": "0000:03:00.0",
+              "serial": "GPU-EXAMPLE-003",
+              "uuid": "10000000-0000-4000-8000-000000000003",
+              "replacementSerial": "GPU-EXAMPLE-903",
+              "replacementUuid": "10000000-0000-4000-8000-000000000903"
+            }
+          ]
+        }
+      ],
+      "externalRefs": [
+        {
+          "system": "rma-portal",
+          "provider": "example-manufacturer",
+          "ticketId": "rma-4004",
+          "url": "https://rma.example/cases/4004",
+          "role": "rma",
+          "rawStatus": "Human note: manufacturer marked the RMA complete"
+        }
+      ],
+      "owner": "example-owner",
+      "nextAction": "No further action; retain for recurrence analysis",
+      "nextActionOwner": "example-owner",
+      "nextActionDueAt": "2020-01-01T00:00:00Z",
+      "requestedAction": "Replace the accelerator",
+      "completedAction": "Replaced the accelerator and completed synthetic burn-in",
+      "maintenanceStart": "2020-01-02T10:00:00Z",
+      "maintenanceEnd": "2020-01-02T12:00:00Z",
+      "phase": "closed",
+      "blockedOn": "none",
+      "verificationStatus": "passed",
+      "verificationSummary": "Synthetic thermal, memory, bandwidth and fabric checks passed; an operator approved return to service.",
+      "returnToServiceStatus": "approved"
+    }
+  }
+]

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent, local demo of durable hardware repair cases for GPU and neocloud operators.">
+  <title>Repair Ledger</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">RL</div>
+    <div class="brand-copy">
+      <p class="eyebrow">HARDWARE OPERATIONS</p>
+      <h1>Repair Ledger</h1>
+      <p>One repair history. Verified before closure.</p>
+    </div>
+    <nav aria-label="Primary navigation">
+      <button id="show-queue" class="nav-button" type="button">Repair queue</button>
+      <button id="new-case" class="button button-primary" type="button">New repair case</button>
+    </nav>
+  </header>
+
+  <main id="main" class="main-shell">
+    <div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div>
+
+    <section id="queue-view" aria-labelledby="queue-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OPERATIONAL QUEUE</p>
+          <h2 id="queue-title">Repair cases</h2>
+          <p class="muted">Track the next action, not just the external ticket.</p>
+        </div>
+        <button id="refresh-queue" class="button" type="button">Refresh</button>
+      </div>
+
+      <form id="filters" class="filters" aria-label="Filter repair cases">
+        <label>View
+          <select name="view" id="filter-view">
+            <option value="active">Active</option>
+            <option value="overdue">Overdue</option>
+            <option value="closed">Closed</option>
+            <option value="all">All</option>
+          </select>
+        </label>
+        <label>Phase
+          <select name="phase" id="filter-phase">
+            <option value="">Any phase</option>
+            <option value="triage">Triage</option>
+            <option value="provider_engaged">Provider engaged</option>
+            <option value="maintenance_scheduled">Maintenance scheduled</option>
+            <option value="repair_complete">Repair complete</option>
+            <option value="verification">Verification</option>
+            <option value="closed">Closed</option>
+          </select>
+        </label>
+        <label>Blocked on
+          <select name="blockedOn" id="filter-blocked">
+            <option value="">Any party</option>
+            <option value="none">Not blocked</option>
+            <option value="operator">Operator</option>
+            <option value="customer">Customer</option>
+            <option value="provider">Provider</option>
+            <option value="manufacturer">Manufacturer</option>
+          </select>
+        </label>
+        <label>Site <input name="site" id="filter-site" type="text" autocomplete="off"></label>
+        <label>Provider <input name="provider" id="filter-provider" type="text" autocomplete="off"></label>
+        <label>Owner <input name="owner" id="filter-owner" type="text" autocomplete="off"></label>
+        <label>Page size
+          <select name="limit" id="filter-limit"><option>10</option><option>20</option><option>50</option></select>
+        </label>
+        <button class="button button-primary" type="submit">Apply filters</button>
+      </form>
+
+      <div id="duplicate-warnings" class="warning-stack" aria-label="Duplicate ticket warnings"></div>
+      <p id="queue-summary" class="muted"></p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Repair cases matching the selected filters</caption>
+          <thead><tr><th scope="col">Case</th><th scope="col">Phase</th><th scope="col">Next action</th><th scope="col">Owner</th><th scope="col">Site</th><th scope="col">Signals</th></tr></thead>
+          <tbody id="case-rows"></tbody>
+        </table>
+      </div>
+      <div class="pagination"><button id="next-page" class="button" type="button" disabled>Next page</button></div>
+    </section>
+
+    <section id="detail-view" class="hidden" aria-labelledby="detail-title">
+      <div class="section-heading">
+        <button id="back-to-queue" class="button button-quiet" type="button">← Back to queue</button>
+        <div class="button-row">
+          <button id="edit-case" class="button" type="button">Edit case</button>
+          <button id="related-case" class="button button-primary" type="button">Create related case</button>
+        </div>
+      </div>
+      <article id="case-detail"></article>
+    </section>
+
+    <section id="form-view" class="hidden" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="form-eyebrow">CASE EDITOR</p><h2 id="form-title">New repair case</h2></div>
+        <p id="form-revision" class="revision"></p>
+      </div>
+      <form id="case-form">
+        <fieldset>
+          <legend>Case and ownership</legend>
+          <div class="form-grid">
+            <label class="span-2">Summary <input id="field-summary" name="summary" data-field="summary" required maxlength="240"></label>
+            <label class="span-2">Description <textarea name="description" data-field="description" rows="3"></textarea></label>
+            <label>Site <input name="site" data-field="site" required></label>
+            <label>Contracting provider <input name="contractingProvider" data-field="contractingProvider" required></label>
+            <label>Site operator <input name="siteOperator" data-field="siteOperator"></label>
+            <label>Case owner <input name="owner" data-field="owner" required></label>
+            <label>Next action <input name="nextAction" data-field="nextAction"></label>
+            <label>Next action owner <input name="nextActionOwner" data-field="nextActionOwner"></label>
+            <label>Next action due <input name="nextActionDueAt" data-field="nextActionDueAt" type="datetime-local"></label>
+            <label>Blocked on
+              <select name="blockedOn" data-field="blockedOn"><option value="none">Not blocked</option><option value="operator">Operator</option><option value="customer">Customer</option><option value="provider">Provider</option><option value="manufacturer">Manufacturer</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Assets and components</legend>
+          <p class="muted">Machine names are hints. Serials, UUIDs and provider asset IDs preserve physical identity.</p>
+          <div id="assets-editor" class="editor-stack"></div>
+          <button id="add-asset" class="button" type="button">Add asset</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>External ticket links</legend>
+          <p class="muted">Curated links only. Repair Ledger never synchronizes external systems.</p>
+          <div id="refs-editor" class="editor-stack"></div>
+          <button id="add-ref" class="button" type="button">Add external ticket</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Work and lifecycle</legend>
+          <div class="form-grid">
+            <label>Phase
+              <select name="phase" id="field-phase" data-field="phase"><option value="triage">Triage</option><option value="provider_engaged">Provider engaged</option><option value="maintenance_scheduled">Maintenance scheduled</option><option value="repair_complete">Repair complete</option><option value="verification">Verification</option><option value="closed">Closed</option></select>
+            </label>
+            <label>Requested action <input name="requestedAction" data-field="requestedAction"></label>
+            <label>Completed action <input name="completedAction" data-field="completedAction"></label>
+            <label>Maintenance start <input name="maintenanceStart" data-field="maintenanceStart" type="datetime-local"></label>
+            <label>Maintenance end <input name="maintenanceEnd" data-field="maintenanceEnd" type="datetime-local"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Independent verification</legend>
+          <div class="form-grid">
+            <label>Verification status
+              <select name="verificationStatus" data-field="verificationStatus"><option value="pending">Pending</option><option value="passed">Passed</option><option value="failed">Failed</option></select>
+            </label>
+            <label>Return to service
+              <select name="returnToServiceStatus" data-field="returnToServiceStatus"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="not_applicable">Not applicable</option></select>
+            </label>
+            <label class="span-2">Verification summary <textarea name="verificationSummary" data-field="verificationSummary" rows="3"></textarea></label>
+          </div>
+        </fieldset>
+
+        <p id="idempotency-note" class="muted"></p>
+        <div id="form-errors" class="form-errors" role="alert"></div>
+        <div class="form-actions">
+          <button id="submit-case" class="button button-primary" type="submit">Create case</button>
+          <button id="load-latest" class="button hidden" type="button">Load latest</button>
+          <button id="cancel-form" class="button button-quiet" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>Local demonstration only · Synthetic actor, not authentication · No outbound synchronization</footer>
+</body>
+</html>

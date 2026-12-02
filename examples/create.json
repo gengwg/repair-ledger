@@ -1,0 +1,39 @@
+{
+  "summary": "Synthetic repair from API example",
+  "description": "Safe to create repeatedly with the example idempotency key.",
+  "site": "example-site-c",
+  "contractingProvider": "example-vendor",
+  "siteOperator": "example-operator",
+  "assets": [
+    {
+      "facility": "example-facility-c",
+      "machineHint": "example-node-api",
+      "providerAssetId": "asset-api-001",
+      "chassisSerial": "CHASSIS-EXAMPLE-API",
+      "components": [
+        {
+          "kind": "accelerator",
+          "slot": "0",
+          "serial": "GPU-EXAMPLE-API"
+        }
+      ]
+    }
+  ],
+  "externalRefs": [
+    {
+      "system": "support-portal",
+      "provider": "example-vendor",
+      "ticketId": "ticket-api-001",
+      "url": "https://tickets.example/cases/api-001",
+      "role": "support",
+      "rawStatus": "Human note: newly opened"
+    }
+  ],
+  "owner": "example-api-user",
+  "nextAction": "Triage the synthetic case",
+  "nextActionOwner": "example-api-user",
+  "phase": "triage",
+  "blockedOn": "operator",
+  "verificationStatus": "pending",
+  "returnToServiceStatus": "pending"
+}

@@ -1,0 +1,8 @@
+/repair-ledger
+/repair-ledger.db*
+/*.db
+/*.db-shm
+/*.db-wal
+/.disclosure-test.*
+/evidence/
+/.superpowers/

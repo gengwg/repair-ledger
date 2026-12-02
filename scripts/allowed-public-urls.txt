@@ -1,0 +1,9 @@
+https://docs.lambda.ai/managed-kubernetes/auto-remediation
+https://www.crusoe.ai/resources/blog/autoclusters-minimizing-hardware-failures-in-large-gpu-clusters
+https://docs.nvidia.com/deploy/gpu-debug-guidelines/latest/gpu-node-triage.html
+https://www.nineminds.com/documentation/ticket-external-system-links
+https://sanka.com/docs/api-reference/desk-tickets/
+https://docs.shorelinewind.com/work-orders-user-guide
+https://docs.shorelinewind.com/editing-the-same-record-at-the-same-time
+https://community.ibm.com/community/user/blogs/vishal-brahmbhatt/2026/08/05/multi-asset-locations-in-maximo-mobile
+http://www.w3.org/2000/svg

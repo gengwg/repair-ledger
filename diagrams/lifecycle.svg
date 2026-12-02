@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">Repair Ledger case lifecycle</title>
+  <desc id="description">Cases progress from triage through provider engagement, scheduled maintenance, repair completion and verification before closure. Failed verification remains active. Related recurrence creates a fresh triage case without editing history.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#175cd3"/></marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#92510a"/></marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#7a5af8"/></marker>
+    <style>
+      .title { font: 700 42px system-ui, sans-serif; fill: #12233f; }
+      .subtitle { font: 22px system-ui, sans-serif; fill: #56627a; }
+      .step { font: 700 21px system-ui, sans-serif; fill: #172033; text-anchor: middle; }
+      .copy { font: 17px system-ui, sans-serif; fill: #56627a; text-anchor: middle; }
+      .note-title { font: 700 22px system-ui, sans-serif; fill: #172033; }
+      .note-copy { font: 18px system-ui, sans-serif; fill: #56627a; }
+      .small { font: 16px system-ui, sans-serif; fill: #56627a; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#f4f6fa"/>
+  <text x="60" y="82" class="title">Repair is complete only after verification</text>
+  <text x="60" y="124" class="subtitle">Forward lifecycle · explicit ownership · immutable closed history</text>
+
+  <g>
+    <rect x="45" y="235" width="185" height="150" rx="18" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+    <text x="137" y="290" class="step">1 · Triage</text><text x="137" y="330" class="copy">Identity and</text><text x="137" y="357" class="copy">next action</text>
+    <rect x="280" y="235" width="185" height="150" rx="18" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+    <text x="372" y="290" class="step">2 · Provider</text><text x="372" y="318" class="step">engaged</text><text x="372" y="357" class="copy">Curated ticket</text>
+    <rect x="515" y="235" width="185" height="150" rx="18" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+    <text x="607" y="282" class="step">3 · Maintenance</text><text x="607" y="310" class="step">scheduled</text><text x="607" y="357" class="copy">Window recorded</text>
+    <rect x="750" y="235" width="185" height="150" rx="18" fill="#ffffff" stroke="#b9c7dc" stroke-width="2"/>
+    <text x="842" y="290" class="step">4 · Repair</text><text x="842" y="318" class="step">complete</text><text x="842" y="357" class="copy">Work, not health</text>
+    <rect x="985" y="235" width="185" height="150" rx="18" fill="#eaf1ff" stroke="#175cd3" stroke-width="3"/>
+    <text x="1077" y="290" class="step">5 · Verification</text><text x="1077" y="330" class="copy">Independent</text><text x="1077" y="357" class="copy">evidence</text>
+    <rect x="1220" y="235" width="175" height="150" rx="18" fill="#eaf8f0" stroke="#75b798" stroke-width="2"/>
+    <text x="1307" y="290" class="step">6 · Closed</text><text x="1307" y="330" class="copy">Passed + return</text><text x="1307" y="357" class="copy">decision</text>
+  </g>
+  <g stroke="#175cd3" stroke-width="4" marker-end="url(#arrow)">
+    <line x1="230" y1="310" x2="270" y2="310"/><line x1="465" y1="310" x2="505" y2="310"/>
+    <line x1="700" y1="310" x2="740" y2="310"/><line x1="935" y1="310" x2="975" y2="310"/>
+    <line x1="1170" y1="310" x2="1210" y2="310"/>
+  </g>
+
+  <rect x="715" y="490" width="650" height="185" rx="18" fill="#fff5dc" stroke="#e7b85e" stroke-width="2"/>
+  <text x="750" y="540" class="note-title">Failed verification or rejected return stays active</text>
+  <text x="750" y="582" class="note-copy">Correct the record or repair, then verify again.</text>
+  <text x="750" y="617" class="note-copy">There is no automatic closure and no hidden backward transition.</text>
+  <text x="750" y="652" class="note-copy">The server returns an actionable validation error.</text>
+  <path d="M1077 385 L1077 445 L1020 445 L1020 480" fill="none" stroke="#92510a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow-amber)"/>
+
+  <rect x="75" y="490" width="510" height="285" rx="18" fill="#ffffff" stroke="#7a5af8" stroke-width="2"/>
+  <text x="110" y="540" class="note-title">Related recurrence → new triage</text>
+  <text x="110" y="582" class="note-copy">Preserve assets, original component identities and links.</text>
+  <text x="110" y="617" class="note-copy">Reset work, dates, replacement identities and verification.</text>
+  <text x="110" y="652" class="note-copy">Store the relation separately; do not rewrite the old case.</text>
+  <text x="110" y="687" class="note-copy">The new case starts with revision 1 and its own events.</text>
+  <text x="110" y="735" class="small">Available from any case, including a closed one.</text>
+  <path d="M1307 385 L1307 430 Q1307 455 1332 455 L1375 455 Q1400 455 1400 480 L1400 790 Q1400 815 1375 815 L650 815 Q610 815 600 780 L585 730" fill="none" stroke="#7a5af8" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#arrow-purple)"/>
+
+  <text x="60" y="850" class="small">A vendor's completed ticket is evidence to review, not proof of recovered hardware.</text>
+</svg>
