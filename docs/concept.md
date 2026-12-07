@@ -41,7 +41,7 @@ The intended distinction is the composition: multi-asset repair history, non-syn
 
 A provider ticket, a manufacturer RMA and an internal repair record have different owners and lifecycle rules. Synchronizing them can create false confidence and dangerous loops: one system marks work complete, another marks hardware healthy, and a third acts on that assumption.
 
-This demo records a human-reviewed status next to each external link. The raw status is text, not a machine assertion. No background process calls the external system.
+This demo records a human-reviewed status next to each external link. The raw status is text, not a machine assertion. No background process calls the external ticket system. The optional Slack companion is separate and posts narrow case snapshots only on demand; it does not synchronize ticket state.
 
 ## Why optimistic revisions?
 
@@ -62,4 +62,4 @@ The old case is not modified. Relations are stored separately and are visible fr
 
 ## What this demo deliberately cannot do
 
-It has no authentication, production deployment, external synchronization, infrastructure mutation, deletion API or complete audit log. It binds to loopback and labels writes with a synthetic actor. Its purpose is to make the repair-case model concrete enough to test and discuss, not to claim production readiness.
+It has no production authentication or deployment, external synchronization, infrastructure mutation, deletion API or complete audit log. It binds to loopback and labels writes with a synthetic actor. The optional same-host Slack companion has team/channel/user allowlists but no per-case ACL; every channel member can read its posted snapshots. Its purpose is to make the repair-case model concrete enough to test and discuss, not to claim production readiness.

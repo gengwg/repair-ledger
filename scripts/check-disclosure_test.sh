@@ -48,6 +48,31 @@ printf '%s\n' "$fake_token" >"$work/token/bad.txt"
 git -C "$work/token" add bad.txt
 expect_rejected_without_leak token "$fake_token"
 
+fake_slack_bot_token="xoxb-""1234567890-test"
+prepare_case "$work/slack-bot-token"
+printf '%s\n' "$fake_slack_bot_token" >"$work/slack-bot-token/bad.txt"
+git -C "$work/slack-bot-token" add bad.txt
+expect_rejected_without_leak slack-bot-token "$fake_slack_bot_token"
+
+fake_slack_app_token="xapp-""1234567890-test"
+prepare_case "$work/slack-app-token"
+printf '%s\n' "$fake_slack_app_token" >"$work/slack-app-token/bad.txt"
+git -C "$work/slack-app-token" add bad.txt
+expect_rejected_without_leak slack-app-token "$fake_slack_app_token"
+
+if ! git -C "$work/clean" check-ignore -q .env; then
+  echo ".env is not ignored" >&2
+  exit 1
+fi
+if ! git -C "$work/clean" check-ignore -q .env.local; then
+  echo ".env.local is not ignored" >&2
+  exit 1
+fi
+if git -C "$work/clean" check-ignore -q .env.example; then
+  echo ".env.example must remain tracked" >&2
+  exit 1
+fi
+
 fake_key="-----BEGIN ""PRIVATE KEY-----"
 prepare_case "$work/key"
 printf '%s\n' "$fake_key" >"$work/key/bad.txt"

@@ -23,6 +23,7 @@ scan_pattern 'github_pat_[A-Za-z0-9_]{20,}' 'github-token'
 scan_pattern 'glpat-[A-Za-z0-9_-]{20,}' 'gitlab-token'
 scan_pattern 'AKIA[0-9A-Z]{16}' 'aws-access-key'
 scan_pattern 'xox[baprs]-[A-Za-z0-9-]{10,}' 'slack-token'
+scan_pattern 'xapp-[A-Za-z0-9-]{10,}' 'slack-token'
 scan_pattern 'AIza[0-9A-Za-z_-]{35}' 'api-key'
 scan_pattern 'sk-[A-Za-z0-9]{20,}' 'api-key'
 

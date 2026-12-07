@@ -2,7 +2,7 @@
 
 A small, independent reference application for tracking physical hardware repairs from triage through independent verification and return to service.
 
-It is designed for GPU and neocloud operators, but the model is deliberately generic: accelerator nodes, chassis, shared fabric, switches and facility equipment all use the same case record. There is no vendor-specific workflow, cloud integration or company assumption.
+It is designed for GPU and neocloud operators, but the case model is deliberately generic: accelerator nodes, chassis, shared fabric, switches and facility equipment all use the same case record. The core has no vendor-specific workflow, cloud integration or company assumption; an optional Slack companion is separate.
 
 ![Repair Ledger active queue with duplicate-ticket and overdue signals](diagrams/demo-queue.png)
 
@@ -65,6 +65,10 @@ The API exposes exactly these case operations:
 
 Writes require `X-Demo-Actor`. **This header is only a synthetic event label, not authentication.** Do not expose this demo to other users or networks.
 
+### Optional Slack case cards
+
+The separate `repair-ledger-slack` companion posts a narrow case snapshot on demand and refreshes it on request. It uses Slack Socket Mode and the loopback read API, with no public callback endpoint or ledger writes. See [Slack setup and limitations](docs/slack.md).
+
 ## Verification
 
 ```sh
@@ -72,6 +76,7 @@ go vet ./...
 go test ./...
 go test -race ./...
 go build ./cmd/repair-ledger
+go build ./cmd/repair-ledger-slack
 node --test web/logic.test.mjs
 scripts/check-disclosure.sh
 ```
@@ -86,7 +91,7 @@ The normal sequence is triage → provider engaged → maintenance scheduled →
 
 ## Scope and limitations
 
-- No provider, manufacturer, chat, inventory or ticket-system synchronization.
+- No provider, manufacturer, inventory or ticket-system synchronization. The optional Slack companion posts narrow snapshots only on demand, with no background chat synchronization.
 - No cordon, drain, reboot, provisioning or other infrastructure mutation.
 - No customer portal, shared case links, production authentication or deployment claim.
 - No diagnostic-log storage, shipping, warranty, billing or SLA calculation.
