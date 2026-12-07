@@ -1,4 +1,5 @@
 /repair-ledger
+/repair-ledger-slack
 /repair-ledger.db*
 /*.db
 /*.db-shm
@@ -6,3 +7,6 @@
 /.disclosure-test.*
 /evidence/
 /.superpowers/
+/.env
+/.env.*
+!/.env.example

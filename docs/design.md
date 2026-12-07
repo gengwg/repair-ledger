@@ -43,11 +43,14 @@ cluster, vendor or infrastructure data.
 7. **Recurrence without rewriting history.** A related case starts a new triage
    record linked to the earlier one, preserving identity and links while
    resetting work, verification and events.
+8. **Optional Slack snapshots.** A separate companion posts a narrow case card
+   on demand and refreshes it through the read API. It does not write cases,
+   synchronize tickets or change the core lifecycle.
 
 ## Deliberate non-goals
 
 - No customer or vendor accounts, submissions or shared/public case links.
-- No outbound provider, manufacturer, chat, inventory or follow-up-system calls.
+- No outbound provider, manufacturer, inventory or follow-up-system calls. The core server makes no chat calls; the optional companion sends narrow Slack snapshots only on demand.
 - No cordon, drain, reboot or other infrastructure mutation.
 - No shipping labels, carrier tracking, warranty, billing or SLA calculations.
 - No diagnostic-log storage; only evidence links.
@@ -61,6 +64,7 @@ The reference implementation stays small enough to read in an afternoon:
 ```
 Static web UI  ──HTTP/JSON──>  Go API  ──transactions──>  SQLite file
                                 │
+Slack companion ──loopback GET────┤
                                 ├── domain validation and closure rules
                                 ├── idempotency and revision checks
                                 └── server-owned event history
@@ -72,6 +76,9 @@ Static web UI  ──HTTP/JSON──>  Go API  ──transactions──>  SQLite
   transactions. Migrations run from embedded SQL.
 - **Static UI:** HTML, CSS and browser JavaScript only. No package manager,
   frontend framework, build step or third-party browser assets.
+- **Slack companion:** a separate same-host process using Socket Mode, a narrow
+  response DTO, team/channel/user allowlists, a bounded queue and one worker.
+  Slack failures have explicit unknown outcomes; there are no ledger writes.
 - **Diagrams:** original SVG documents, also exported to PNG with the locally
   installed Chromium browser. They describe only this generic architecture.
 
@@ -174,12 +181,14 @@ All records shown by the UI and seeded by the demo are obviously synthetic:
    conflicting idempotency keys, revision conflicts, no-op updates, filtering,
    pagination, overdue boundaries and closed read-only behaviour.
 3. Concurrent-writer tests proving that only one revision update succeeds.
-4. UI logic tests where useful without introducing a dependency.
-5. A real Chromium walkthrough of create, filter, edit, rejected close,
+4. Slack bridge tests using the real ledger handler, temporary SQLite and fake
+   Slack adapters, plus adapter tests against a fake Slack HTTP endpoint.
+5. UI logic tests where useful without introducing a dependency.
+6. A real Chromium walkthrough of create, filter, edit, rejected close,
    verified close and related recurrence, with screenshots and no console or
    request errors.
-6. `go test ./...`, `go vet ./...`, race-enabled tests and a reproducible build.
-7. A disclosure scan covering file contents, commit messages, issue/PR text and
+7. `go test ./...`, `go vet ./...`, race-enabled tests and reproducible builds.
+8. A disclosure scan covering file contents, commit messages, issue/PR text and
    generated assets before publication.
 
 ## Repository contents
@@ -191,8 +200,10 @@ The intended public repository contains:
 - `docs/concept.md`: the problem and model in plain language
 - `docs/design.md`: this design
 - `docs/disclosure.md`: data and publication rules
+- `docs/slack.md`: optional Slack companion setup and limitations
 - `cmd/repair-ledger/`: the API server
-- `internal/`: domain, storage and HTTP packages
+- `cmd/repair-ledger-slack/`: the optional Slack companion
+- `internal/`: domain, storage, HTTP and Slack bridge packages
 - `web/`: static UI
 - `diagrams/`: original architecture and lifecycle SVG/PNG files
 - `examples/`: synthetic seed data and API examples

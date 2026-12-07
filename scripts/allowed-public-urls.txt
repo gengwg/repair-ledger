@@ -7,3 +7,5 @@ https://docs.shorelinewind.com/work-orders-user-guide
 https://docs.shorelinewind.com/editing-the-same-record-at-the-same-time
 https://community.ibm.com/community/user/blogs/vishal-brahmbhatt/2026/08/05/multi-asset-locations-in-maximo-mobile
 http://www.w3.org/2000/svg
+https://docs.slack.dev/apis/events-api/using-socket-mode/
+https://docs.slack.dev/reference/methods/chat.update
