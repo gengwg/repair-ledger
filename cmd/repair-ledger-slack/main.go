@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"log"
 	"net/http"
@@ -30,6 +31,9 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	if err := run(ctx, os.Args[1:], os.Getenv, log.Default()); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return
+		}
 		log.Fatal(err)
 	}
 }
@@ -42,6 +46,12 @@ func run(ctx context.Context, args []string, getenv func(string) string, logger 
 	channelID := flags.String("channel-id", "", "Slack channel ID")
 	allowedUsers := flags.String("allowed-users", "", "comma-separated Slack user IDs")
 	if err := flags.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			flags.SetOutput(logger.Writer())
+			_, _ = fmt.Fprintln(logger.Writer(), "Usage: repair-ledger-slack [flags]")
+			flags.PrintDefaults()
+			return flag.ErrHelp
+		}
 		return errors.New("invalid command-line flags")
 	}
 	botToken, appToken, err := slackbridge.ReadTokens(getenv)
@@ -101,7 +111,7 @@ func run(ctx context.Context, args []string, getenv func(string) string, logger 
 			err := handler.Handle(eventContext, client, evt)
 			stopEvent()
 			if err != nil && !errors.Is(err, context.Canceled) {
-				logger.Print("Slack event rejected")
+				logger.Printf("Slack event failed: %s", slackbridge.LogCategory(err))
 			}
 		}
 	}
@@ -120,7 +130,7 @@ func runWorker(ctx context.Context, queue <-chan slackbridge.Work, bridge *slack
 			err := work.Handle(workContext, bridge)
 			cancel()
 			if err != nil && !errors.Is(err, context.Canceled) {
-				logger.Print("Slack work failed")
+				logger.Printf("Slack work failed: %s", slackbridge.LogCategory(err))
 			}
 		}
 	}

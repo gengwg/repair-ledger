@@ -1,9 +1,13 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"errors"
+	"flag"
 	"io"
 	"log"
+	"strings"
 	"testing"
 	"time"
 
@@ -48,6 +52,20 @@ func TestRunRejectsConfigurationBeforeNetwork(t *testing.T) {
 				t.Fatal("expected configuration error before any network connection")
 			}
 		})
+	}
+}
+
+func TestRunHelpPrintsUsage(t *testing.T) {
+	var output bytes.Buffer
+	logger := log.New(&output, "", 0)
+	err := run(context.Background(), []string{"-h"}, nil, logger)
+	if !errors.Is(err, flag.ErrHelp) {
+		t.Fatalf("got %v, want flag.ErrHelp", err)
+	}
+	for _, want := range []string{"Usage:", "-ledger-url", "-team-id", "-channel-id", "-allowed-users"} {
+		if !strings.Contains(output.String(), want) {
+			t.Errorf("help output lacks %q:\n%s", want, output.String())
+		}
 	}
 }
 
